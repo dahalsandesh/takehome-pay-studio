@@ -73,8 +73,8 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
           <span>© {new Date().getFullYear()} TakeHome Pay Studio · Planning estimates only · 100% browser-local.</span>
           <div className="flex flex-wrap gap-4 font-medium">
-            <a href="https://payoff-plan-studio.dahalsandesh55.workers.dev" className="hover:text-[#111827]">Payoff Studio</a>
-            <a href="https://freelance-bill-studio.dahalsandesh55.workers.dev" className="hover:text-[#111827]">Invoice Studio</a>
+            <a href="https://payoff.dahalsandesh.com.np" className="hover:text-[#111827]">Payoff Studio</a>
+            <a href="https://invoice.dahalsandesh.com.np" className="hover:text-[#111827]">Invoice Studio</a>
             <Link to="/about" className="hover:text-[#111827]">About</Link>
             <Link to="/privacy" className="hover:text-[#111827]">Privacy</Link>
           </div>

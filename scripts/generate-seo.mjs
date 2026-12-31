@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BASE = 'https://takehome-pay-studio.dahalsandesh55.workers.dev';
+const BASE = 'https://paycheck.dahalsandesh.com.np';
 const ROUTES = [
   '/',
   '/paycheck-calculator',

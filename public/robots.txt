@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://takehome-pay-studio.dahalsandesh55.workers.dev/sitemap.xml
+Sitemap: https://paycheck.dahalsandesh.com.np/sitemap.xml
