@@ -1,12 +1,35 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Check, Link2 } from 'lucide-react';
 import { COUNTRIES, calcTakeHome, fmtMoney } from '../lib/tax.js';
 
 export default function CompareOffersPage() {
-  const [country, setCountry] = useState('us');
-  const [aGross, setAGross] = useState(95000);
-  const [aRegion, setARegion] = useState('tx');
-  const [bGross, setBGross] = useState(108000);
-  const [bRegion, setBRegion] = useState('ca');
+  const init = useMemo(() => {
+    const sp = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+    const c = COUNTRIES[sp.get('c')] ? sp.get('c') : 'us';
+    return {
+      c,
+      ag: Number(sp.get('ag')) || (c === 'us' ? 95000 : COUNTRIES[c].defaultGross),
+      ar: sp.get('ar') || COUNTRIES[c].regions[0].id,
+      bg: Number(sp.get('bg')) || (c === 'us' ? 108000 : Math.round(COUNTRIES[c].defaultGross * 1.15)),
+      br: sp.get('br') || COUNTRIES[c].regions[COUNTRIES[c].regions.length - 1].id,
+    };
+  }, []);
+
+  const [country, setCountry] = useState(init.c);
+  const [aGross, setAGross] = useState(init.ag);
+  const [aRegion, setARegion] = useState(init.ar);
+  const [bGross, setBGross] = useState(init.bg);
+  const [bRegion, setBRegion] = useState(init.br);
+  const [copied, setCopied] = useState(false);
+
+  const shareOffer = async () => {
+    const q = new URLSearchParams({ c: country, ag: aGross, ar: aRegion, bg: bGross, br: bRegion });
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${q.toString()}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch { /* ignore */ }
+  };
 
   useEffect(() => {
     document.title = 'Compare Two Job Offers After Tax — TakeHome Pay Studio';
@@ -36,9 +59,15 @@ export default function CompareOffersPage() {
             A higher gross salary in a high-tax state can leave you with less cash each month. Compare two offers side-by-side in seconds.
           </p>
         </div>
-        <select value={country} onChange={(e) => switchCountry(e.target.value)} className="h-10 rounded-full border border-[#111827]/15 bg-white px-4 text-xs font-semibold">
-          {Object.entries(COUNTRIES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={shareOffer} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#111827]/15 bg-white px-4 text-xs font-semibold hover:bg-slate-50">
+            {copied ? <Check size={13} className="text-emerald-600" /> : <Link2 size={13} />}
+            {copied ? 'Link Copied' : 'Share Comparison'}
+          </button>
+          <select value={country} onChange={(e) => switchCountry(e.target.value)} className="h-10 rounded-full border border-[#111827]/15 bg-white px-4 text-xs font-semibold">
+            {Object.entries(COUNTRIES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+          </select>
+        </div>
       </div>
 
       <div className="rounded-2xl bg-[#111827] p-5 text-white sm:p-6">
