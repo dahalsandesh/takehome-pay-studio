@@ -16,7 +16,7 @@ const NAV = [
 export default function App() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#f6f7fb] text-[#111827]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#f6f7fb] text-[#111827]">
       <header className="sticky top-0 z-40 border-b border-[#111827]/10 bg-[#f6f7fb]/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold text-[#111827]">
@@ -57,7 +57,7 @@ export default function App() {
           </div>
         )}
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/paycheck-calculator" element={<PaycheckPage />} />
